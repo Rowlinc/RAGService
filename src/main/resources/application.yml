@@ -1,0 +1,28 @@
+spring:
+  config:
+    import: classpath:application-secretKey.yml # ????apikey
+  ai:
+    dashscope:
+      embedding:
+        options:
+          model: 'text-embedding-v4'
+
+    vectorstore:
+      qdrant:
+        host: localhost
+        port: 6334
+        collection-name: myqdrant
+        use-tls: false
+        initialize-schema: true
+
+logging:
+  level:
+    root: info
+    com.morgan: debug
+  pattern:
+    console: '%-5level %C.%M[%line] - %msg%n'
+
+my:
+  filepath: datasource.txt
+  vectorname: myqdrant
+  titlename: title
