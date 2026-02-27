@@ -12,6 +12,9 @@ import org.springframework.ai.template.st.StTemplateRenderer;
 import org.springframework.ai.vectorstore.SearchRequest;
 import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.stereotype.Service;
+import reactor.core.publisher.Mono;
+import reactor.core.scheduler.Schedulers;
+
 @Service
 @Slf4j
 @RequiredArgsConstructor
@@ -19,7 +22,7 @@ public class HandBookService {
     private final ChatClient chatClient;
     private final VectorStore vectorStore;
 
-    public String getAnswer(String question) {
+    public Mono<String> getAnswer(String question) {
 
         // 自定义Prompt模板1：无上下文时只允许说我不知道
         PromptTemplate customPromptTemplate = PromptTemplate.builder()
@@ -91,10 +94,10 @@ public class HandBookService {
                         .build())
                 .build();
 
-        return chatClient.prompt()
+        return Mono.fromCallable(()->chatClient.prompt()
                 .advisors(qaAdvisor)
                 .user(question)
                 .call()
-                .content();
+                .content()).subscribeOn(Schedulers.boundedElastic());
     }
 }

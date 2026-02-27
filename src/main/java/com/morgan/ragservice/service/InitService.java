@@ -42,8 +42,8 @@ public class InitService {
     private String myVectorName;
     @Value("${my.titlename}")
     private String titleName;
-    //模型的单次处理文档最大数量,但我并没有找到所以设置为7
-    private static final int BATCH_LIMIT=7;
+    //模型的单次处理文档最大数量
+    private static final int BATCH_LIMIT=10;
 
     private List<List<Document>> splitIntoBatches(List<Document> documents, int batchSize) {
         List<List<Document>> batches = new ArrayList<>();

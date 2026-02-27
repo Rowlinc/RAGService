@@ -15,6 +15,9 @@ spring:
         use-tls: false
         initialize-schema: true
 
+server:
+  port: 8083
+
 logging:
   level:
     root: info
